@@ -107,6 +107,19 @@ C 01/18/2013 added GETFIAVOLEQ
 
       RETURN
       end subroutine GETVOLEQ
+!--------------------------------------------
+      subroutine FSVegGETVOLEQ(REGN,FORST,DIST,SPEC,PROD,VOLEQ,
+     +ERRFLAG)
+      CHARACTER*2 :: FORST,PROD,DIST
+
+      CHARACTER*10 :: VOLEQ
+      CHARACTER*2 VAR
+      INTEGER SPEC,ERRFLAG,REGN
+         VAR = '  '
+         CALL VOLEQDEF(VAR,REGN,FORST,DIST,SPEC,PROD,VOLEQ,ERRFLAG)
+
+      RETURN
+      end subroutine FSVegGETVOLEQ
 
 
 !**************************************************************************

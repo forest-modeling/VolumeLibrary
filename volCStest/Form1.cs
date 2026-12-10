@@ -652,6 +652,7 @@ namespace volCStest
             CUPFLG = 1;//cubic foot flag;
             CDPFLG = 1;//cord volume flag;
             SPFLG = 1;//;
+            
             PMTFLG = 0;//flag for which profile model to run
             TLOGS = 0;//total # logs;
             NOLOGP = 0.0F;//# logs primary product
@@ -684,6 +685,7 @@ namespace volCStest
             if (VOLEQ.Length < 10 && EQTYPE != "CU" && EQTYPE != "BD")
                 GETVOLEQ3(ref REGN, FORST, DIST, ref SPCODE, PROD, VOLEQ, ref ERRFLAG, strlen, strlen, strlen, strlen);
 
+            if (VOLEQ.ToString().Substring(3, 3) == "MAT") SPFLG = 0;
             //GETVARIANTCS(ref REGN, FORST, DIST, VAR, strlen, strlen, strlen);
             //MessageBox.Show(VAR.ToString());
             if (EQTYPE == "CU" || EQTYPE == "BD")
@@ -2570,10 +2572,10 @@ namespace volCStest
                 writer.WriteLine("---------------------------------- ------------------- -------------------- ");
                 writer.WriteLine("Above ground total (no foliage)".PadRight(35, ' ') + DRYBIORND[0].ToString().PadLeft(10, ' ') + GRNBIORND[0].ToString().PadLeft(20, ' '));
                 writer.WriteLine(" ");
-                writer.WriteLine("Total stem wood".PadRight(35, ' ') + DRYBIORND[1].ToString().PadLeft(10, ' ') + GRNBIORND[1].ToString().PadLeft(20, ' '));
-                writer.WriteLine("Total stem bark".PadRight(35, ' ') + DRYBIORND[2].ToString().PadLeft(10, ' ') + GRNBIORND[2].ToString().PadLeft(20, ' '));
                 writer.WriteLine("Branches".PadRight(35, ' ') + DRYBIORND[11].ToString().PadLeft(10, ' ') + GRNBIORND[11].ToString().PadLeft(20, ' '));
                 writer.WriteLine("Foliage".PadRight(35, ' ') + DRYBIORND[12].ToString().PadLeft(10, ' ') + GRNBIORND[12].ToString().PadLeft(20, ' '));
+                writer.WriteLine("Total stem wood".PadRight(35, ' ') + DRYBIORND[1].ToString().PadLeft(10, ' ') + GRNBIORND[1].ToString().PadLeft(20, ' '));
+                writer.WriteLine("Total stem bark".PadRight(35, ' ') + DRYBIORND[2].ToString().PadLeft(10, ' ') + GRNBIORND[2].ToString().PadLeft(20, ' '));
                 writer.WriteLine(" ");
                 writer.WriteLine("Stump wood".PadRight(35, ' ') + DRYBIORND[3].ToString().PadLeft(10, ' ') + GRNBIORND[3].ToString().PadLeft(20, ' '));
                 writer.WriteLine("Stump bark".PadRight(35, ' ') + DRYBIORND[4].ToString().PadLeft(10, ' ') + GRNBIORND[4].ToString().PadLeft(20, ' '));

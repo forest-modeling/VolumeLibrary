@@ -47,6 +47,7 @@ C YW 02/14/2019 Check height greater than merchL (it was checking minLen before)
 C YW 09/24/2019 R08 prod 08 uses MTOPP (DIB), so changed to use COEFFS to get sawHt (same as PROD8 subroutine)
 ! YW 2021/06/21 Comment out the subroutine iisnan(x,res). It is not used and cause compile error on some system (Mac).
 ! YW 2023/06/12 Modified r9cuft to avoid the number is off the limit
+! YW 2026/12/11 Modified r9ht to avoid the number Yis off the limit
 C-------------------------------------------------------------------------
 C  This subroutine is designed for use with the VOLLIB routines in 
 C  the National Volume Estimator Library.  It returns arrays filled 
@@ -1283,7 +1284,12 @@ c-----Set combined variables
       G=(1.0-4.5/totHt)**r
       W=(c+e/dbhIb**3)/(1-G)
       X=(1.0-4.5/totHt)**p
-      Y=(1.0-17.3/totHt)**p
+      !Avoid extremly small Y
+      IF((1.0-17.3/totHt).LT.0.005748.AND.p.GT.14.0)THEN
+          Y = 0.0
+      ELSE
+          Y=(1.0-17.3/totHt)**p
+      ENDIF
       Z=(dbhIb**2-dib17**2)/(X-Y)
 
 c-----Set height indicator variables

@@ -359,7 +359,9 @@ C         Confirmed with Adam Moore for this default
            ENDIF
          ENDIF
          IF(MTOPS.LE.0.0) MTOPS = 4.0
-         TRIM = 0.5
+         !TRIM = 0.5
+         !changed to 0.3 to make it same as R9 trim (2026/09/16)
+         TRIM = 0.3
          IF(STUMP.LE.0.0)THEN
            IF(PROD.EQ.'01') THEN
              STUMP = 1.0

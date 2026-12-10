@@ -288,7 +288,7 @@ C     Compute small tree volume if none provided
       ENDIF
       DRYBIO(12) = WT_BRA
       DRYBIO(13) = WT_FOL
-      DRYBIO(1) = DRYBIO(6)+DRYBIO(12)
-      
+      !DRYBIO(1) = DRYBIO(6)+DRYBIO(12)
+      DRYBIO(1) = DRYBIO(2)+DRYBIO(12)
       RETURN
       END

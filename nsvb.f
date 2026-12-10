@@ -424,7 +424,7 @@ C--   USE DIB AT DBHOB FOR LARGE END BUTT LOG
       ENDIF
       IF(HT2PRD.LT.HTsaw) HT2PRD = HTsaw
       LMERCH = HT2PRD - HTsaw
-      IF(LMERCH.GE.MINLENT)THEN
+      IF(LMERCH.GE.MINLENT.AND.HT2PRD.GT.(MERCHL+STUMP+TRIM))THEN
           NUMSEG = 0
           !Added max number of logs (20) check (20250626)
           IF((LMERCH/(MAXLEN+TRIM)).GT.20)THEN
@@ -458,6 +458,15 @@ C--   USE DIB AT DBHOB FOR LARGE END BUTT LOG
           Vtwib = Vmrchib - Vsawib
           Vtwob = Vmrchob - Vsawob
           Vtwbk = Vtwob - Vtwib
+      ELSE
+           !when topwood is not calculated, set to 0   
+           IF(CTYPE.EQ.'B')THEN
+               Vtwib2 = 0.0
+               Vtwob2 = 0.0
+               Vtwbk2 = 0.0
+               HTmrch = HT1PRD
+           ENDIF
+
       ENDIF
       IF(HT2PRD.LE.0) HT2PRD = HTmrch
       CALL CalcRatio(HTTOT,HTmrch,RatioEQ,a,b,Rmrch)
@@ -1487,7 +1496,7 @@ C     FIND THE SPECIES GROUP CODE FROM THE ARRAY
           SPDRYWF = WDBKWT(DONE,10)
       ELSE
           ! no species match, use species 999 for calc
-          ERRFLG = 6
+          !ERRFLG = 6
           SFTHRD = WDBKWT(CNT999,2)
           SPGRPCD = WDBKWT(CNT999,3) 
           WDSG = WDBKWT(CNT999,4)

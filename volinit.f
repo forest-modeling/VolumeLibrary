@@ -978,7 +978,8 @@ C YW Set the total cubic vol to VOL(4) for R2 if MTOPP=0.1 (2022/05/03)
           Rprim = 1
           Rwood = 1
           IF(WtMerchStem.GT.0) Rprim = WtPrim/WtMerchStem
-          WtMstemNVB = GRNBIO(6)+GRNBIO(7)+GRNBIO(8)+GRNBIO(9)
+          WtMstemNVB = GRNBIO(6)+GRNBIO(7)  !+GRNBIO(8)+GRNBIO(9)
+          IF(WtTW.GT.0.0) WtMstemNVB = WtMstemNVB + GRNBIO(8)+GRNBIO(9)
           Vfactor = 1
           IF(WtMstemNVB.GT.0.AND.WtMerchStem.GT.0) THEN
               Vfactor=WtMerchStem/WtMstemNVB
@@ -997,7 +998,8 @@ C YW Set the total cubic vol to VOL(4) for R2 if MTOPP=0.1 (2022/05/03)
           DRYBIO = DRYBIO*Vfactor
           GRNBIO = GRNBIO*Vfactor
           !Reset GRNBIO stem component
-          WtMstmNVBdry = DRYBIO(6)+DRYBIO(7)+DRYBIO(8)+DRYBIO(9)
+          WtMstmNVBdry = DRYBIO(6)+DRYBIO(7) !+DRYBIO(8)+DRYBIO(9)
+          IF(WtTW.GT.0.0) WtMstmNVBdry=WtMstmNVBdry+DRYBIO(8)+DRYBIO(9)
           IF(VOL(4).GT.0) THEN
               GRNBIO(6) = WtPrim*Rwood
               GRNBIO(7) = WtPrim*(1.0-Rwood)
@@ -1015,20 +1017,26 @@ C YW Set the total cubic vol to VOL(4) for R2 if MTOPP=0.1 (2022/05/03)
               DRYBIO(8) = (1.0-Rprim)*WtMstmNVBdry*Rwood
               DRYBIO(9) = (1.0-Rprim)*WtMstmNVBdry*(1.0-Rwood)
           ELSE
+              IF(GRNBIO(8).GT.0.OR.GRNBIO(9).GT.0) THEN
+                  GRNBIO(10) = GRNBIO(10) + GRNBIO(8)
+                  GRNBIO(11) = GRNBIO(11) + GRNBIO(9)
+                  DRYBIO(10) = DRYBIO(10) + DRYBIO(8)
+                  DRYBIO(11) = DRYBIO(11) + DRYBIO(9)
+              ENDIF
               GRNBIO(8) = 0
               GRNBIO(9) = 0
               DRYBIO(8) = 0
               DRYBIO(9) = 0
           ENDIF
-          IF(VOL(15).GT.0) THEN
-              WtTip = VOL(15)*WF2
-              WtTipDiff = WtTip-GRNBIO(10)-GRNBIO(11)
-              WtTipDiffDry = WtTipDiff/(1.0+MC)
-              GRNBIO(10) = WtTip*Rwood
-              GRNBIO(11) = WtTip*(1.0-Rwood)
-              DRYBIO(10) = GRNBIO(10)/(1.0+MC)
-              DRYBIO(11) = GRNBIO(11)/(1.0+MC)
-          ENDIF
+          !IF(VOL(15).GT.0) THEN
+          !    WtTip = VOL(15)*WF2
+          !    WtTipDiff = WtTip-GRNBIO(10)-GRNBIO(11)
+          !    WtTipDiffDry = WtTipDiff/(1.0+MC)
+          !    GRNBIO(10) = WtTip*Rwood
+          !    GRNBIO(11) = WtTip*(1.0-Rwood)
+          !    DRYBIO(10) = GRNBIO(10)/(1.0+MC)
+          !    DRYBIO(11) = GRNBIO(11)/(1.0+MC)
+          !ENDIF
           !Adjust AGB and main stem total
           GRNBIO(2) = GRNBIO(4)+GRNBIO(6)+GRNBIO(8)+GRNBIO(10)
           GRNBIO(3) = GRNBIO(5)+GRNBIO(7)+GRNBIO(9)+GRNBIO(11)
@@ -1036,6 +1044,8 @@ C YW Set the total cubic vol to VOL(4) for R2 if MTOPP=0.1 (2022/05/03)
           DRYBIO(3) = DRYBIO(5)+DRYBIO(7)+DRYBIO(9)+DRYBIO(11)
           GRNBIO(1) = GRNBIO(2)+GRNBIO(3)+GRNBIO(12)
           DRYBIO(1) = DRYBIO(2)+DRYBIO(3)+DRYBIO(12)
+          GRNBIO(14) = GRNBIO(12)+GRNBIO(10)+GRNBIO(11)
+          DRYBIO(14) = DRYBIO(12)+DRYBIO(10)+DRYBIO(11)
       ENDIF
       RETURN
       END
